@@ -1,0 +1,67 @@
+name: "Lumantir weekly world risk report"
+description: "Writes a weekly WORLD-RISK.md with live world risk, conflicts, ships, Hormuz, internet outages and markets from Lumantir."
+author: "Lumantir"
+branding:
+  icon: "globe"
+  color: "blue"
+
+inputs:
+  api-key:
+    description: "Optional Lumantir key (lum_...). Store it as a repository secret. Adds world life levels and conflict hot spots."
+    required: false
+    default: ""
+  output:
+    description: "Path of the report file."
+    required: false
+    default: "WORLD-RISK.md"
+  commit:
+    description: "Commit and push the report when it changed (true/false)."
+    required: false
+    default: "true"
+  commit-message:
+    description: "Commit message."
+    required: false
+    default: "World risk report (Lumantir)"
+  base-url:
+    description: "Lumantir address. Leave as is."
+    required: false
+    default: "https://lumantir.com"
+
+outputs:
+  world-risk:
+    description: "World risk score this week (0-10)."
+    value: ${{ steps.report.outputs.world-risk }}
+  report:
+    description: "Path of the report file."
+    value: ${{ steps.report.outputs.report }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Write the report
+      id: report
+      shell: bash
+      env:
+        LUMANTIR_API_KEY: ${{ inputs.api-key }}
+        LUMANTIR_BASE_URL: ${{ inputs.base-url }}
+        REPORT: ${{ inputs.output }}
+      run: |
+        PY=python3; command -v python3 >/dev/null 2>&1 || PY=python
+        "$PY" "$GITHUB_ACTION_PATH/report.py" --output "$REPORT"
+
+    - name: Commit the report
+      if: ${{ inputs.commit == 'true' }}
+      shell: bash
+      env:
+        REPORT: ${{ inputs.output }}
+        MESSAGE: ${{ inputs.commit-message }}
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -- "$REPORT"
+        if git diff --cached --quiet; then
+          echo "No change in $REPORT"
+        else
+          git commit -m "$MESSAGE"
+          git push
+        fi

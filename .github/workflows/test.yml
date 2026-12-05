@@ -1,0 +1,24 @@
+# Runs the action against the live service once a week and on every push, without committing.
+name: Test
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: report
+        with:
+          commit: "false"
+          output: out/WORLD-RISK.md
+      - run: |
+          test -s out/WORLD-RISK.md
+          echo "World risk: ${{ steps.report.outputs.world-risk }}"
+          cat out/WORLD-RISK.md

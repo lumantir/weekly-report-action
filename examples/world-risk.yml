@@ -1,0 +1,19 @@
+# Copy to .github/workflows/world-risk.yml in your repository.
+name: World risk report
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"   # every Monday, 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lumantir/weekly-report-action@v1
+        with:
+          api-key: ${{ secrets.LUMANTIR_API_KEY }}   # optional
