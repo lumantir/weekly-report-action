@@ -64,6 +64,15 @@ def money(v) -> str:
     return f"${v:,.0f}" if v >= 1000 else f"${v:,.2f}"
 
 
+def ago(d: dict) -> str:
+    """" (last seen 2d ago)" when the number is the last one seen, not a live one."""
+    s = d.get("age_s") if isinstance(d, dict) else None
+    if not isinstance(s, (int, float)):
+        return ""
+    s = int(s)
+    return f" (last seen {s // 60}m ago)" if s < 3600 else f" (last seen {s // 3600}h ago)" if s < 48 * 3600 else f" (last seen {s // 86400}d ago)"
+
+
 def risk_text(r: dict | None) -> str:
     if not r or not isinstance(r.get("score"), (int, float)):
         return "—"
@@ -104,7 +113,7 @@ def render(s: dict, extra: dict | None, old: str, now: datetime | None = None) -
         "",
         f"[![World risk]({SITE}/badge/world-risk.svg)]({SITE}) "
         f"[![Countries in conflict]({SITE}/badge/conflicts.svg)]({SITE}) "
-        f"[![Hormuz]({SITE}/badge/hormuz.svg)]({SITE})",
+        f"[![Ships live]({SITE}/badge/ships-live.svg)]({SITE})",
         "",
         f"Week of **{day}** · generated {now.strftime('%Y-%m-%d %H:%M')} UTC from live data by [Lumantir]({SITE}).",
         "",
@@ -120,7 +129,10 @@ def render(s: dict, extra: dict | None, old: str, now: datetime | None = None) -
         f"| Countries in conflict | {n(s.get('conflicts_active'))} |",
         f"| Ships live at sea | {n(s.get('ships_live'))} |",
         f"| Aircraft in the air | {n(s.get('aircraft_live'))} |",
-        f"| Ships waiting at Hormuz | {n(hz.get('waiting'))} |",
+    ]
+    if hz.get("waiting"):
+        out.append(f"| Ships waiting at Hormuz | {n(hz['waiting'])}{ago(hz)} |")
+    out += [
         f"| Internet outages | {(n(io['countries']) + ' countries') if io.get('countries') else ('none' if 'countries' in io else '—')} |",
         f"| Bitcoin | {money(b.get('usd'))} {pct(b.get('change_pct'))} |",
     ]
@@ -132,7 +144,7 @@ def render(s: dict, extra: dict | None, old: str, now: datetime | None = None) -
     straits = [x for x in s.get("straits") or [] if isinstance(x, dict) and x.get("ships")]
     if straits:
         out += ["", "## Straits", "", "| | Ships | Waiting | Tankers |", "|---|---|---|---|"]
-        out += [f"| {x.get('name')} | {n(x.get('ships'))} | {n(x.get('waiting'))} | {n(x.get('tankers'))} |"
+        out += [f"| {x.get('name')}{ago(x)} | {n(x.get('ships'))} | {n(x.get('waiting'))} | {n(x.get('tankers'))} |"
                 for x in sorted(straits, key=lambda x: -x["ships"])]
     if extra:
         levels = extra.get("levels") or []

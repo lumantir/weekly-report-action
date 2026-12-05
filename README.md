@@ -4,12 +4,12 @@
 
 <p align="center">
   A GitHub Action that writes a <code>WORLD-RISK.md</code> in your repository every week, from Lumantir's live data:<br>
-  world risk, countries in conflict, ships and aircraft moving, ships waiting at Hormuz, internet outages and markets.
+  world risk, countries in conflict, ships and aircraft moving, the busiest straits, internet outages and markets.
 </p>
 
 <p align="center">
   <a href="https://lumantir.com"><img src="https://lumantir.com/badge/world-risk.svg" alt="World risk"></a>
-  <a href="https://lumantir.com"><img src="https://lumantir.com/badge/hormuz.svg" alt="Ships waiting at Hormuz"></a>
+  <a href="https://lumantir.com"><img src="https://lumantir.com/badge/ships-live.svg" alt="Ships live"></a>
   <a href="https://lumantir.com"><img src="https://lumantir.com/badge/conflicts.svg" alt="Countries in conflict"></a>
 </p>
 
@@ -59,7 +59,6 @@ Week of **2026-12-07** · generated 2026-12-07 09:00 UTC from live data by Luman
 | Countries in conflict   | 28                   |
 | Ships live at sea       | 41,234               |
 | Aircraft in the air     | 10,876               |
-| Ships waiting at Hormuz | 42                   |
 | Internet outages        | 3 countries          |
 | Bitcoin                 | $97,432 ↓ 1.2%       |
 
