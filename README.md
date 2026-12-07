@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/lumantir/.github/main/assets/olho.gif" width="88" alt="Lumantir"></p>
+
 <p align="center">
   <a href="https://lumantir.com"><img src="assets/banner.svg" width="100%" alt="LUMANTIR · Weekly world risk report"></a>
 </p>
