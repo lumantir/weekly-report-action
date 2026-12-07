@@ -1,6 +1,9 @@
 <p align="center">
-  <a href="https://lumantir.com"><img src="assets/banner.svg" width="100%" alt="LUMANTIR · Weekly world risk report"></a>
+  <a href="https://lumantir.com"><img src="https://raw.githubusercontent.com/lumantir/.github/main/assets/olho.gif" width="88" alt="Lumantir"></a>
 </p>
+
+<h1 align="center">L U M A N T I R</h1>
+<p align="center"><b>Weekly world risk report</b><br><sub>A GitHub Action that writes WORLD-RISK.md every week</sub></p>
 
 <p align="center">
   A GitHub Action that writes a <code>WORLD-RISK.md</code> in your repository every week, from Lumantir's live data:<br>
