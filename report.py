@@ -181,12 +181,12 @@ _LEVEL_NAMES = {"guerra": "War", "calor": "Heat", "co2": "CO₂", "terremotos": 
 def keyed_extra(base: str, key: str) -> dict:
     """Two calls with the key: world life levels and conflict hot spots. Whitelisted fields only."""
     extra: dict = {}
-    w = fetch_json(f"{base}/api/v1/estado_do_mundo?lingua=en", key)
+    w = fetch_json(f"{base}/api/v1/world_state?language=en", key)
     items = ((w.get("niveis_da_vida") or {}).get("itens")) or []
     extra["levels"] = [{"name": _LEVEL_NAMES.get(str(i.get("id")), str(i.get("id") or "").title()), "level": i.get("nivel"),
                         "label": re.sub(r"[|\n]", " ", str(i.get("rotulo") or ""))[:40]}
                        for i in items if i.get("onde") in ("mundo", "world", None) and isinstance(i.get("nivel"), (int, float))][:8]
-    g = fetch_json(f"{base}/api/v1/guerras?lingua=en", key)
+    g = fetch_json(f"{base}/api/v1/wars?language=en", key)
     extra["hot_spots"] = [{"name": re.sub(r"[|\n]", " ", str(q.get("nome") or ""))[:40], "deaths": q.get("mortes_no_ultimo_mes")}
                           for q in (g.get("pontos_quentes") or [])[:8] if q.get("nome")]
     return extra
